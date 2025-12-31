@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAX Dashy V1 - Operations Command Centre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* PAX Impact Model - Hospitality Intelligence Palette */
+            --bg-primary: #FAFAF9;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #F5F5F4;
+            --border-subtle: #E7E5E4;
+            --text-primary: #0C0A09;
+            --text-secondary: #57534E;
+            --text-tertiary: #78716C;
+            
+            /* Brand Accent - Deep Teal */
+            --accent-primary: #0D9488;
+            --accent-primary-light: #14B8A6;
+            --accent-primary-dark: #0F766E;
+            
+            /* Success - Emerald */
+            --accent-positive: #059669;
+            --accent-positive-light: #10B981;
+            
+            /* Warning - Amber */
+            --accent-warning: #D97706;
+            --accent-warning-light: #F59E0B;
+            
+            /* Critical - Rose */
+            --accent-negative: #E11D48;
+            --accent-negative-light: #F43F5E;
+            
+            /* Status Backgrounds */
+            --teal-50: #F0FDFA;
+            --teal-100: #CCFBF1;
+            --emerald-50: #ECFDF5;
+            --rose-50: #FFF1F2;
+            --amber-50: #FFFBEB;
+            
+            /* Spacing System */
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            
+            /* Design Tokens */
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 12px 24px 0 rgba(0, 0, 0, 0.08);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(13, 148, 136, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(13, 148, 136, 0.02) 0%, transparent 50%);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Layout Grid */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--space-lg);
+        }
+        
+        /* Top Navigation */
+        .nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: var(--space-md) var(--space-lg);
+            margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) var(--space-xl);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-lg);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .nav-brand {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+        }
+        
+        .nav-brand span {
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--accent-primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .select {
+            flex: 1;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .select:hover {
+            border-color: var(--accent-primary);
+        }
+        
+        .select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+        
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .icon-btn:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+        
+        /* Card Components */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-subtle);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+        
+        .card-subtitle {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .badge.green {
+            background: var(--emerald-50);
+            color: var(--accent-positive);
+        }
+        
+        .badge.amber {
+            background: var(--amber-50);
+            color: var(--accent-warning);
+        }
+        
+        .badge.red {
+            background: var(--rose-50);
+            color: var(--accent-negative);
+        }
+        
+        /* Metric Cards */
+        .metric-card {
+            text-align: center;
+            padding: var(--space-lg);
+        }
+        
+        .metric-value {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .metric-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .metric-change {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        
+        .metric-change.positive {
+            color: var(--accent-positive);
+        }
+        
+        .metric-change.negative {
+            color: var(--accent-negative);
+        }
+        
+        /* Gauge Component */
+        .gauge-container {
+            position: relative;
+            padding: var(--space-xl) 0;
+        }
+        
+        .gauge-track {
+            height: 12px;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gauge-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.6s ease-out;
+            position: relative;
+        }
+        
+        .gauge-fill.green {
+            background: linear-gradient(90deg, var(--accent-positive) 0%, var(--accent-positive-light) 100%);
+        }
+        
+        .gauge-fill.amber {
+            background: linear-gradient(90deg, var(--accent-warning) 0%, var(--accent-warning-light) 100%);
+        }
+        
+        .gauge-fill.red {
+            background: linear-gradient(90deg, var(--accent-negative) 0%, var(--accent-negative-light) 100%);
+        }
+        
+        .gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-xs);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+        }
+        
+        .gauge-target {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: var(--text-secondary);
+            top: -4px;
+            opacity: 0.5;
+        }
+        
+        /* Week Trend Dots */
+        .week-trend {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            align-items: flex-end;
+            padding: var(--space-md) 0;
+        }
+        
+        .day-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .dot.green {
+            background: var(--accent-positive);
+        }
+        
+        .dot.amber {
+            background: var(--accent-warning);
+        }
+        
+        .dot.red {
+            background: var(--accent-negative);
+        }
+        
+        .dot.empty {
+            background: var(--bg-elevated);
+            border: 2px dashed var(--border-subtle);
+        }
+        
+        .day-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+        }
+        
+        .day-value {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        /* Chart Canvas */
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: var(--space-lg) 0;
+        }
+        
+        /* Reservation Calendar */
+        .reservation-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+        
+        .reservation-day {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .reservation-day:hover {
+            background: var(--bg-card);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .reservation-day.today {
+            background: var(--teal-50);
+            border-color: var(--accent-primary);
+        }
+        
+        .day-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .day-date {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .covers-count {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .covers-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+        }
+        
+        .covers-change {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: var(--space-xs);
+        }
+        
+        /* MTD Table */
+        .mtd-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-lg);
+        }
+        
+        .mtd-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: var(--space-sm);
+            border-bottom: 2px solid var(--border-subtle);
+        }
+        
+        .mtd-table th:not(:first-child) {
+            text-align: right;
+        }
+        
+        .mtd-table td {
+            padding: var(--space-md) var(--space-sm);
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 14px;
+        }
+        
+        .mtd-table td:not(:first-child) {
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .mtd-table tr.total {
+            background: var(--bg-elevated);
+            font-weight: 700;
+        }
+        
+        .mtd-table tr.total td {
+            padding-top: var(--space-md);
+            padding-bottom: var(--space-md);
+        }
+        
+        .variance {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .variance.positive {
+            background: var(--emerald-50);
+            color: var(--accent-positive);
+        }
+        
+        .variance.negative {
+            background: var(--rose-50);
+            color: var(--accent-negative);
+        }
+        
+        /* Responsive Grid Helpers */
+        .col-12 { grid-column: span 12; }
+        .col-6 { grid-column: span 6; }
+        .col-4 { grid-column: span 4; }
+        .col-3 { grid-column: span 3; }
+        
+        @media (max-width: 1024px) {
+            .col-6, .col-4, .col-3 {
+                grid-column: span 12;
+            }
+        }
+        
+        /* Alert Banner */
+        .alert {
+            background: var(--amber-50);
+            border: 1px solid var(--accent-warning);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        
+        .alert-icon {
+            color: var(--accent-warning);
+            font-size: 20px;
+            line-height: 1;
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-warning);
+            margin-bottom: 4px;
+        }
+        
+        .alert-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-brand">
+                PAX DASHY <span>V1</span>
+            </div>
+            <div class="nav-controls">
+                <select class="select" id="venueSelector">
+                    <option>ETTA - Coburg</option>
+                    <option>The Garden - South Yarra</option>
+                    <option>Lune Croissanterie - Fitzroy</option>
+                    <option>Smith & Daughters - Fitzroy</option>
+                    <option>Gimlet - CBD</option>
+                    <option>Embla - CBD</option>
+                    <option>Marion - Fitzroy</option>
+                    <option>Cutler & Co - Fitzroy</option>
+                    <option>Type 00 - CBD</option>
+                    <option>Iza - Northcote</option>
+                </select>
+            </div>
+            <button class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 5V10L13 13M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button class="icon-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="10" cy="10" r="3" fill="currentColor"/>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Module 1: Sales Performance (Hourly Tracking) -->
+        <div class="grid">
+            <div class="card col-12">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Sales Performance (Today)</div>
+                        <div class="card-subtitle">Live hourly tracking • Last updated: 2:15 PM</div>
+                    </div>
+                    <span class="badge green">↑ ON PACE</span>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+                
+                <div class="grid" style="margin-top: var(--space-lg);">
+                    <div class="card col-4 metric-card">
+                        <div class="metric-label">Today</div>
+                        <div class="metric-value">$12,450</div>
+                        <div class="metric-change positive">
+                            ↑ 4.7% vs Last Week
+                        </div>
+                    </div>
+                    
+                    <div class="card col-4 metric-card">
+                        <div class="metric-label">Yesterday</div>
+                        <div class="metric-value">$11,890</div>
+                        <div class="metric-change">
+                            142 covers • $83.73/head
+                        </div>
+                    </div>
+                    
+                    <div class="card col-4 metric-card">
+                        <div class="metric-label">Same Day Last Week</div>
+                        <div class="metric-value">$10,250</div>
+                        <div class="metric-change">
+                            138 covers • $74.28/head
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: var(--space-lg); padding: var(--space-md); background: var(--teal-50); border-radius: var(--radius-sm); text-align: center;">
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+                        Projected EOD: <strong style="color: var(--accent-primary); font-size: 16px;">$18,200</strong> 
+                        <span style="color: var(--accent-positive);">(↑ 12% vs forecast)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2 & 3: Labor Overview + Prime Cost -->
+        <div class="grid">
+            <div class="card col-6">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Labor Overview</div>
+                        <div class="card-subtitle">Target: 25-35% of sales</div>
+                    </div>
+                    <span class="badge green">IN TARGET</span>
+                </div>
+                
+                <div class="gauge-container">
+                    <div style="text-align: center; margin-bottom: var(--space-lg);">
+                        <div style="font-size: 48px; font-weight: 800; color: var(--accent-positive);">31.2%</div>
+                        <div style="font-size: 14px; color: var(--text-secondary); margin-top: var(--space-xs);">
+                            $3,885 / $12,450
+                        </div>
+                    </div>
+                    
+                    <div class="gauge-track">
+                        <div class="gauge-fill green" style="width: 31.2%;"></div>
+                        <div class="gauge-target" style="left: 25%;"></div>
+                        <div class="gauge-target" style="left: 35%;"></div>
+                    </div>
+                    <div class="gauge-labels">
+                        <span>0%</span>
+                        <span>25%</span>
+                        <span>35%</span>
+                        <span>50%</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: var(--space-xl);">
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-sm);">
+                        This Week
+                    </div>
+                    <div class="week-trend">
+                        <div class="day-dot">
+                            <div class="day-value">32.1%</div>
+                            <div class="dot green"></div>
+                            <div class="day-label">Mon</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">29.8%</div>
+                            <div class="dot green"></div>
+                            <div class="day-label">Tue</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">31.2%</div>
+                            <div class="dot green"></div>
+                            <div class="day-label">Wed</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">--</div>
+                            <div class="dot empty"></div>
+                            <div class="day-label">Thu</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">--</div>
+                            <div class="dot empty"></div>
+                            <div class="day-label">Fri</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">--</div>
+                            <div class="dot empty"></div>
+                            <div class="day-label">Sat</div>
+                        </div>
+                        <div class="day-dot">
+                            <div class="day-value">--</div>
+                            <div class="dot empty"></div>
+                            <div class="day-label">Sun</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card col-6">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Prime Cost</div>
+                        <div class="card-subtitle">COGS + Labor • Target: ≤65%</div>
+                    </div>
+                    <span class="badge green">HEALTHY</span>
+                </div>
+                
+                <div style="text-align: center; padding: var(--space-xl) 0;">
+                    <div style="font-size: 56px; font-weight: 800; color: var(--accent-positive);">63.4%</div>
+                    <div style="font-size: 14px; color: var(--text-tertiary); margin-top: var(--space-xs);">
+                        TARGET: ≤65%
+                    </div>
+                </div>
+                
+                <div style="background: var(--bg-elevated); border-radius: var(--radius-sm); padding: var(--space-lg); margin: var(--space-lg) 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">COGS</span>
+                        <span style="font-size: 16px; font-weight: 700;">32.2% <span style="color: var(--text-tertiary); font-weight: 500;">($4,009)</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-md);">
+                        <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">Labor</span>
+                        <span style="font-size: 16px; font-weight: 700;">31.2% <span style="color: var(--text-tertiary); font-weight: 500;">($3,885)</span></span>
+                    </div>
+                    <div style="height: 1px; background: var(--border-subtle); margin: var(--space-md) 0;"></div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">PRIME COST</span>
+                        <span style="font-size: 18px; font-weight: 800; color: var(--accent-positive);">63.4% <span style="color: var(--text-tertiary); font-weight: 500;">($7,894)</span></span>
+                    </div>
+                </div>
+                
+                <div style="padding: var(--space-md); background: var(--emerald-50); border-radius: var(--radius-sm); text-align: center;">
+                    <span style="font-size: 13px; font-weight: 600; color: var(--text-secondary);">
+                        Gross Profit Margin: <strong style="color: var(--accent-positive); font-size: 16px;">36.6%</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4: Reservations & Pace -->
+        <div class="grid">
+            <div class="card col-12">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Reservations & Pace (Next 7 Days)</div>
+                        <div class="card-subtitle">Forecast demand to align staffing and prep</div>
+                    </div>
+                    <span class="badge green">↑ 14% vs LW</span>
+                </div>
+                
+                <div class="reservation-calendar">
+                    <div class="reservation-day">
+                        <div class="day-name">MON</div>
+                        <div class="day-date">Dec 30</div>
+                        <div class="covers-count">85</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--accent-positive);">↑ 12% vs LW</div>
+                    </div>
+                    
+                    <div class="reservation-day">
+                        <div class="day-name">TUE</div>
+                        <div class="day-date">Dec 31</div>
+                        <div class="covers-count">92</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--text-tertiary);">→ 0% vs LW</div>
+                    </div>
+                    
+                    <div class="reservation-day today">
+                        <div class="day-name">WED</div>
+                        <div class="day-date">Jan 1</div>
+                        <div class="covers-count">145</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--accent-positive);">↑ 48% vs LW</div>
+                        <div style="margin-top: var(--space-xs); font-size: 10px; font-weight: 700; color: var(--accent-primary);">NYE!</div>
+                    </div>
+                    
+                    <div class="reservation-day">
+                        <div class="day-name">THU</div>
+                        <div class="day-date">Jan 2</div>
+                        <div class="covers-count">78</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--accent-negative);">↓ 8% vs LW</div>
+                    </div>
+                    
+                    <div class="reservation-day">
+                        <div class="day-name">FRI</div>
+                        <div class="day-date">Jan 3</div>
+                        <div class="covers-count">125</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--accent-positive);">↑ 15% vs LW</div>
+                    </div>
+                    
+                    <div class="reservation-day">
+                        <div class="day-name">SAT</div>
+                        <div class="day-date">Jan 4</div>
+                        <div class="covers-count">185</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--accent-positive);">↑ 22% vs LW</div>
+                    </div>
+                    
+                    <div class="reservation-day">
+                        <div class="day-name">SUN</div>
+                        <div class="day-date">Jan 5</div>
+                        <div class="covers-count">95</div>
+                        <div class="covers-label">covers</div>
+                        <div class="covers-change" style="color: var(--text-tertiary);">→ 2% vs LW</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg);">
+                    <div style="background: var(--bg-elevated); padding: var(--space-lg); border-radius: var(--radius-sm);">
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--space-sm);">
+                            This Week Pace
+                        </div>
+                        <div style="font-size: 32px; font-weight: 800; color: var(--text-primary);">810 covers</div>
+                        <div style="font-size: 14px; color: var(--accent-positive); font-weight: 600; margin-top: var(--space-xs);">
+                            ↑ 14% vs same week last year
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--teal-50); padding: var(--space-lg); border-radius: var(--radius-sm);">
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--space-sm);">
+                            Today's Breakdown
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                            <span style="font-size: 13px; color: var(--text-secondary);">Lunch (18 rez)</span>
+                            <span style="font-size: 14px; font-weight: 700;">42 covers</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-sm);">
+                            <span style="font-size: 13px; color: var(--text-secondary);">Dinner (38 rez)</span>
+                            <span style="font-size: 14px; font-weight: 700;">103 covers</span>
+                        </div>
+                        <div style="height: 1px; background: var(--accent-primary); opacity: 0.2; margin: var(--space-sm) 0;"></div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="font-size: 13px; font-weight: 700; color: var(--accent-primary);">+ Est. walk-ins</span>
+                            <span style="font-size: 16px; font-weight: 800; color: var(--accent-primary);">~25 covers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 5: Month-to-Date vs Budget -->
+        <div class="grid">
+            <div class="card col-12">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">December 2024 - MTD Performance</div>
+                        <div class="card-subtitle">As of December 30 • High-level P&L snapshot</div>
+                    </div>
+                </div>
+                
+                <div class="alert">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <div class="alert-title">1 day remaining in December</div>
+                        <div class="alert-text">
+                            Need $14,600 more revenue to hit budget ($14,600/day avg) • Yesterday: $12,450 (gap: -$2,150)
+                        </div>
+                    </div>
+                </div>
+                
+                <table class="mtd-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Actual</th>
+                            <th>Budget</th>
+                            <th>Variance</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight: 700;">Revenue</td>
+                            <td>$385,400</td>
+                            <td>$400,000</td>
+                            <td><span class="variance negative">-$14,600</span></td>
+                            <td>96.4%</td>
+                        </tr>
+                        <tr>
+                            <td>COGS</td>
+                            <td>$124,150</td>
+                            <td>$120,000</td>
+                            <td><span class="variance negative">+$4,150</span></td>
+                            <td style="font-weight: 700;">32.2%</td>
+                        </tr>
+                        <tr>
+                            <td>Labor</td>
+                            <td>$120,250</td>
+                            <td>$128,000</td>
+                            <td><span class="variance positive">-$7,750</span></td>
+                            <td style="font-weight: 700;">31.2%</td>
+                        </tr>
+                        <tr class="total">
+                            <td>Prime Cost</td>
+                            <td>$244,400</td>
+                            <td>$248,000</td>
+                            <td><span class="variance positive">-$3,600</span></td>
+                            <td style="font-weight: 700; color: var(--accent-positive);">63.4%</td>
+                        </tr>
+                        <tr style="background: var(--emerald-50);">
+                            <td>Gross Profit</td>
+                            <td>$141,000</td>
+                            <td>$152,000</td>
+                            <td><span class="variance negative">-$11,000</span></td>
+                            <td style="font-weight: 700;">36.6%</td>
+                        </tr>
+                        <tr>
+                            <td>Overheads*</td>
+                            <td>-$77,100</td>
+                            <td>-$80,000</td>
+                            <td><span class="variance positive">+$2,900</span></td>
+                            <td>20.0%</td>
+                        </tr>
+                        <tr class="total" style="background: var(--teal-50);">
+                            <td style="color: var(--accent-primary);">Net Margin</td>
+                            <td style="color: var(--accent-primary);">$63,900</td>
+                            <td>$72,000</td>
+                            <td><span class="variance negative">-$8,100</span></td>
+                            <td style="font-weight: 800; color: var(--accent-primary);">16.6%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: var(--space-md); font-size: 11px; color: var(--text-tertiary); font-style: italic;">
+                    * Overhead allowance: 20% of revenue (rent, utilities, admin) - V1 uses fixed percentage
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated venue data
+        const venueData = {
+            'ETTA - Coburg': {
+                todaySales: 12450,
+                yesterdaySales: 11890,
+                lastWeekSales: 10250,
+                laborPct: 31.2,
+                cogsPct: 32.2,
+                primeCostPct: 63.4
+            }
+        };
+
+        let currentVenue = 'ETTA - Coburg';
+
+        // Initialize
+        function init() {
+            drawSalesChart();
+            
+            document.getElementById('venueSelector').addEventListener('change', function(e) {
+                currentVenue = e.target.value;
+                updateDashboard();
+            });
+        }
+
+        function updateDashboard() {
+            drawSalesChart();
+            // In production, this would update all modules with venue-specific data
+        }
+
+        // Draw sales chart
+        function drawSalesChart() {
+            const canvas = document.getElementById('salesChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            const width = rect.width;
+            const height = rect.height;
+            const padding = 50;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // Hourly data (11am - 10pm = 12 hours)
+            const hours = ['11am', '12pm', '1pm', '2pm', '3pm', '4pm', '5pm', '6pm', '7pm', '8pm', '9pm', '10pm'];
+            const todayData = [850, 1920, 3250, 4180, 4950, 6120, 7890, 9420, 10850, 11890, 12450, 12450]; // Cumulative
+            const lastWeekData = [780, 1650, 2890, 3720, 4320, 5450, 6980, 8210, 9350, 10100, 10250, 10250];
+            
+            const maxValue = Math.max(...todayData, ...lastWeekData) * 1.1;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            // Grid lines
+            ctx.strokeStyle = '#E7E5E4';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + (chartHeight / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+            }
+            
+            // Y-axis labels
+            ctx.fillStyle = '#78716C';
+            ctx.font = '11px Inter';
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 4; i++) {
+                const value = maxValue - (maxValue / 4) * i;
+                const y = padding + (chartHeight / 4) * i;
+                ctx.fillText('$' + (value / 1000).toFixed(0) + 'k', padding - 10, y + 4);
+            }
+            
+            // Draw last week line (dashed)
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#9CA3AF';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            lastWeekData.forEach((value, index) => {
+                const x = padding + (chartWidth / (lastWeekData.length - 1)) * index;
+                const y = padding + chartHeight - (value / maxValue) * chartHeight;
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Draw today line
+            ctx.strokeStyle = '#0D9488';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            todayData.forEach((value, index) => {
+                const x = padding + (chartWidth / (todayData.length - 1)) * index;
+                const y = padding + chartHeight - (value / maxValue) * chartHeight;
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw gradient fill
+            const lastIndex = todayData.length - 1;
+            ctx.lineTo(padding + chartWidth, padding + chartHeight);
+            ctx.lineTo(padding, padding + chartHeight);
+            ctx.closePath();
+            const gradient = ctx.createLinearGradient(0, padding, 0, padding + chartHeight);
+            gradient.addColorStop(0, 'rgba(13, 148, 136, 0.15)');
+            gradient.addColorStop(1, 'rgba(13, 148, 136, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // X-axis labels
+            ctx.fillStyle = '#78716C';
+            ctx.font = '11px Inter';
+            ctx.textAlign = 'center';
+            hours.forEach((hour, index) => {
+                const x = padding + (chartWidth / (hours.length - 1)) * index;
+                ctx.fillText(hour, x, height - 20);
+            });
+            
+            // Legend
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#0D9488';
+            ctx.fillRect(padding, 20, 20, 3);
+            ctx.fillStyle = '#57534E';
+            ctx.font = '600 12px Inter';
+            ctx.fillText('Today', padding + 25, 24);
+            
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#9CA3AF';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding + 90, 21);
+            ctx.lineTo(padding + 110, 21);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#57534E';
+            ctx.fillText('Same Day Last Week', padding + 115, 24);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+        window.addEventListener('resize', () => {
+            drawSalesChart();
+        });
+    </script>
+</body>
+</html>

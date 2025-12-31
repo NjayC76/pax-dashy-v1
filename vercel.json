@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "pax-dashy-v1",
+  "builds": [
+    {
+      "src": "pax-dashy-v1-simplified.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/pax-dashy-v1-simplified.html"
+    }
+  ]
+}

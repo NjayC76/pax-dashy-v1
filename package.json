@@ -1,0 +1,9 @@
+{
+  "name": "pax-dashy-v1",
+  "version": "1.0.0",
+  "description": "PAX Dashy V1 - Hospitality Operations Dashboard",
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "vercel --prod"
+  }
+}
